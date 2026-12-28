@@ -213,7 +213,7 @@ class MainActivity : BaseAppCompatActivity() {
     private var fmEventRegistrar: FileManagerEventRegistrar? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)        //фон Frost Launcher
+        super.onCreate(savedInstanceState)        lifecycleScope.launch//фон Frost Launcher
         PathManager.FILE_LAUNCHER_BACKGROUND.also { target ->
             target.parentFile?.mkdirs()
             resources.openRawResource(R.drawable.frost_bg).use { input ->
