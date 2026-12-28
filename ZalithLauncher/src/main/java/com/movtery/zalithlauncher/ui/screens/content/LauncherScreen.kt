@@ -149,7 +149,7 @@ fun LauncherScreen(
         currentKey = backStackViewModel.mainScreen.currentKey
     ) { isVisible ->
         val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-        val dockedSide = LauncherSettings.launcherActionMenuSide.state
+        val dockedSide = ActionMenuSide.START
         val dragState = rememberActionMenuDragState(
             onCommit = { side -> LauncherSettings.launcherActionMenuSide.save(side) }
         )
