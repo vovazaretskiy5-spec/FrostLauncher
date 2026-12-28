@@ -213,7 +213,13 @@ class MainActivity : BaseAppCompatActivity() {
     private var fmEventRegistrar: FileManagerEventRegistrar? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+        super.onCreate(savedInstanceState)        //фон Frost Launcher
+        PathManager.FILE_LAUNCHER_BACKGROUND.also { target ->
+            target.parentFile?.mkdirs()
+            resources.openRawResource(R.drawable.frost_bg).use { input ->
+                target.outputStream().use { output -> input.copyTo(output) }
+            }
+        }
         //处理外部导入
         val isImporting = handleImportIfNeeded(intent)
 
