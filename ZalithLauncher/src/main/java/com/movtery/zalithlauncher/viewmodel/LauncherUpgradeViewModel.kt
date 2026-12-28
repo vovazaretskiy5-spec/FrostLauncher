@@ -176,20 +176,7 @@ class LauncherUpgradeViewModel: ViewModel() {
     /**
      * 从远端获取最新的启动器信息
      */
-    private suspend fun fetchRemoteData(): RemoteData? {
-        return withContext(Dispatchers.IO) {
-            runCatching {
-                fetchJsonFromSources(
-                    sources = projectInfoSources("v2/latest_version_md.json"),
-                    deserializer = RemoteData.serializer()
-                )
-            }.getOrElse { e ->
-                if (e is CancellationException) throw e
-                Logger.warning(TAG, "Failed to check for launcher upgrade!", e)
-                null
-            }
-        }
-    }
+    private suspend fun fetchRemoteData(): RemoteData? = null
 
     /**
      * 检查启动器是否需要更新
